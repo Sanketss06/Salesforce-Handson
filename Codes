@@ -1,0 +1,142 @@
+
+Part 1: Collections, Strings & Logic (Challenges 1–20)
+
+1. Remove duplicates from a List while preserving order.
+• Answer: Convert to a Set to track seen items and add to a new List.
+apex
+List<String> input = new List<String>{'A', 'B', 'A', 'C'};
+Set<String> seen = new Set<String>();
+List<String> uniqueList = new List<String>();
+for(String s : input) {
+    if(seen.add(s)) uniqueList.add(s);
+}
+Use code with caution.
+2. Reverse a String without using String.reverse().
+• Answer: Loop backwards through characters.
+apex
+String str = 'Salesforce';
+String rev = '';
+for(Integer i = str.length() - 1; i >= 0; i--) {
+    rev += str.substring(i, i + 1);
+}
+Use code with caution.
+3. Count the frequency of each word in a List of Strings.
+• Answer: Use a Map<String, Integer>.
+apex
+Map<String, Integer> freqMap = new Map<String, Integer>();
+for(String word : words) {
+    Integer count = freqMap.containsKey(word) ? freqMap.get(word) : 0;
+    freqMap.put(word, count + 1);
+}
+Use code with caution.
+4. Group a List of Contacts by their AccountId.
+• Answer: Build a Map<Id, List<Contact>>.
+apex
+Map<Id, List<Contact>> accContactsMap = new Map<Id, List<Contact>>();
+for(Contact c : conList) {
+    if(!accContactsMap.containsKey(c.AccountId)) {
+        accContactsMap.put(c.AccountId, new List<Contact>());
+    }
+    accContactsMap.get(c.AccountId).add(c);
+}
+Use code with caution.
+5. Find the second largest number in a List<Integer>.
+• Answer: Track largest and secondLargest in a single pass.
+apex
+Integer max1 = -2147483648, max2 = -2147483648;
+for(Integer n : nums) {
+    if(n > max1) { max2 = max1; max1 = n; }
+    else if(n > max2 && n != max1) { max2 = n; }
+}
+Use code with caution.
+6. Check if two Strings are anagrams.
+• Answer: Sort character codes of both strings and compare.
+apex
+List<Integer> a = s1.toLowerCase().getChars();
+List<Integer> b = s2.toLowerCase().getChars();
+a.sort(); b.sort();
+Boolean isAnagram = (a == b);
+Use code with caution.
+7. Find common elements between two Set<Id> collections.
+• Answer: Use retainAll().
+apex
+Set<Id> commonIds = setA.clone();
+commonIds.retainAll(setB);
+Use code with caution.
+8. Safely extract a domain name from an email address.
+• Answer: Use substringAfter('@').
+apex
+String domain = String.isNotBlank(email) && email.contains('@') ? email.substringAfter('@') : '';
+Use code with caution.
+9. Check if a number is prime.
+• Answer: Check divisibility up to Math.sqrt(n).
+apex
+public static Boolean isPrime(Integer n) {
+    if(n <= 1) return false;
+    for(Integer i = 2; i <= Math.sqrt(n); i++) {
+        if(Math.mod(n, i) == 0) return false;
+    }
+    return true;
+}
+Use code with caution.
+10. Invert a Map<String, String> (swap keys and values).
+• Answer: Iterate over keySet() and map values to keys.
+apex
+Map<String, String> inverted = new Map<String, String>();
+for(String k : originalMap.keySet()) {
+    inverted.put(originalMap.get(k), k);
+}
+Use code with caution.
+11. Calculate the number of business days between two Dates (excluding Sat/Sun).
+• Answer: Loop from start date to end date and check the day of the week.
+apex
+Integer bizDays = 0;
+Date curr = startDate;
+while(curr <= endDate) {
+    Datetime dt = Datetime.newInstance(curr.year(), curr.month(), curr.day());
+    String dayName = dt.format('E');
+    if(dayName != 'Sat' && dayName != 'Sun') bizDays++;
+    curr = curr.addDays(1);
+}
+Use code with caution.
+12. Convert a List<Account> into a Map<Id, Account> in one line.
+• Answer: Pass the list directly into the Map constructor.
+apex
+Map<Id, Account> accMap = new Map<Id, Account>(accList);
+Use code with caution.
+13. Find all missing numbers from 1 to N in a given List.
+• Answer: Convert the list to a Set<Integer> and loop 1..N.
+apex
+Set<Integer> numSet = new Set<Integer>(inputList);
+List<Integer> missing = new List<Integer>();
+for(Integer i = 1; i <= n; i++) {
+    if(!numSet.contains(i)) missing.add(i);
+}
+Use code with caution.
+14. Mask all characters of a credit card string except the last 4 digits.
+• Answer: Use right(4) and leftPad().
+apex
+String masked = cardNum.right(4).leftPad(cardNum.length(), '*');
+Use code with caution.
+15. Check if a String is a palindrome (ignoring case and spaces).
+• Answer: Clean the string and compare it to .reverse().
+apex
+String clean = input.replaceAll('\\s+', '').toLowerCase();
+Boolean isPalindrome = clean.equals(clean.reverse());
+Use code with caution.
+16. Merge two Maps and sum the Integer values for duplicate keys.
+• Answer: Loop through the second map and add values to the first.
+apex
+for(String key : map2.keySet()) {
+    Integer val = map1.containsKey(key) ? map1.get(key) + map2.get(key) : map2.get(key);
+    map1.put(key, val);
+}
+Use code with caution.
+17. Generate the first N numbers of the Fibonacci sequence.
+• Answer: Maintain the previous two values in a loop.
+apex
+List<Integer> fib = new List<Integer>{0, 1};
+for(Integer i = 2; i < n; i++) {
+    fib.add(fib[i-1] + fib[i-2]);
+}
+Use code with caution.
